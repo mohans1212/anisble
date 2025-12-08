@@ -1,0 +1,36 @@
+---
+- hosts: dev
+  connection: ssh
+
+  tasks:
+    - name: Install git package
+      yum:
+        name: git 
+        state: present
+      tags: install
+
+    - name: Install httpd on server
+      yum:
+        name: httpd
+        state: present
+      tags: install
+
+    - name: Start Http
+      systemd:
+        name: httpd
+        state: started
+        enabled: yes
+      tags: install
+
+    - name: git intsall
+      yum:
+        name: git
+        state: present
+      tags: install
+
+    - name: clone application 
+      git:
+        repo: https://github.com/mohans1212/aws_cloud.git
+        dest: /var/www/html
+      tags: code 
+...
